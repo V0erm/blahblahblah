@@ -1,0 +1,584 @@
+/* -------------------- Base Styling -------------------- */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: url('../pictures/background.jpg') repeat; 
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 13px;
+  color: #cccccc;
+  background-color: #c7c7c7;
+}
+
+/* SCROLLBAR */
+body::-webkit-scrollbar {
+  width: 10px;
+}
+body::-webkit-scrollbar-track {
+  background: #222;
+}
+body::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.header {
+  background-color: #2a2a2a;
+  border-top: 2px groove #444;
+  color: #616161;
+  text-align: center; 
+  box-shadow: 0 0 1px #fff inset;
+}
+
+.header-inner p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.header a {
+  color: #949494;
+  text-decoration: none;
+}
+
+.header a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.header-logo {
+  height: 24px;
+  vertical-align: middle; /* aligns image with text */
+  margin-right: 8px;    /* spacing between image and first link */
+  margin-bottom: 5px;   /* spacing to align with the text */
+}
+/* ---------- HEADER ENDS ---------- */
+
+/* TABLE LAYOUT */
+
+table.layout {
+  width: 100%;
+  height: 100vh;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+td.sidebar-right {
+  width: 330px;
+  padding: 12px;
+  vertical-align: top;
+}
+
+td.main-content {
+  padding: 20px;
+  vertical-align: top;
+  background: linear-gradient(#1a1a1a, #000000);
+}
+
+/* -------------------- Content Frame Boxes -------------------- */
+
+.section-frame {
+  position: relative;
+  background: linear-gradient(to bottom, #990000, #380000);
+  border: 1px solid #000000;
+  box-shadow: 0 0 1px #fff inset;
+  padding: 20px;
+  margin-bottom: 20px;
+  color: #383838;
+  overflow: hidden;
+}
+
+.section-frame.out-now{
+  max-width: 200px;
+}
+
+/* Making h3 sit on the red part */
+.section-frame h3 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  padding-bottom: 5px;
+}
+
+/* White box */
+.section-frame::before {
+  content: "";
+  position: absolute;
+  top: 40px; 
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: #ffffff;
+  border: 2px groove #ffffff;
+  border-radius: 2px;
+  z-index: 0;
+}
+/* -------------------- Black bg for slideshow -------------------- */
+.section-frame.latest-news::before {
+  background: #111111;   
+  border: 2px groove #2b2b2b; 
+  box-shadow: 0 0 10px #000 inset;
+}
+
+
+.section-frame > *:not(h3) {
+  position: relative;
+  z-index: 1;
+}
+/* -------------------- Content Frame Boxes ends -------------------- */
+
+/* -------------------- Images and Ads -------------------- */
+
+/* -------------------- PROFILE -------------------- */
+.profile-bar {
+  display: flex;
+  gap: 16px;
+  padding: 13px 15px;
+  background-color: #000000da;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  background: #d0d4da;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.greeting {
+  font-size: 13px;
+  color: #eee;
+  white-space: nowrap;
+}
+
+.quick-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(to top, #333, #535353);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 5px;
+  box-shadow: 0 0 1px #fff inset;
+}
+
+.quick-links a:hover {
+  background: linear-gradient(to top, #8b0000, #535353);
+}
+
+
+
+/* -------------------- PROFILE ENDS -------------------- */
+
+.floodimg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.floodtext {
+  position: absolute;      /* place over the image */
+  top: 80%;                /* vertically center */
+  left: 10px;              /* distance from the left edge */
+  transform: translateY(-50%);  /* truly center vertically */
+  color: white;            /* text color over image */
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent background for readability */
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.floodtext b {
+  color: rgb(163, 0, 0);     
+  display: block;
+  margin-bottom: 5px;
+}
+
+
+.spotlights {
+  display: flex;
+  gap: 5px;          /* space between items */
+  padding: 0 3px;    /* same as spotlight padding, ensures even edges */
+}
+
+.spotlight {
+  flex: 1;
+  padding: 3px;      /* internal padding */
+  background: #f0f0f0;
+  box-sizing: border-box; /* ensures padding doesn’t break flex sizing */
+}
+
+.spotimg {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.spottext {
+  line-height: 1.4;
+}
+
+.spottext b {
+  color: #880000;
+}
+
+
+/* ---------- Slideshow ---------- */
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;       /* stack slides on top of each other */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 0;               /* behind active slide */
+}
+
+.slide.show {
+  opacity: 1;
+  z-index: 1;               /* bring active slide on top */
+}
+
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+.slide-text {
+  position: absolute;
+  top: 80%;
+  left: 10px;
+
+  min-width: 60%;             
+  max-width: 100%;             
+  
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.596);
+  background: rgba(0,0,0,0.5);
+  padding: 10px 5px;
+  border-radius: 3px;
+}
+
+.slide-text h1 {
+  color: white;
+  margin-bottom: 5px; 
+  font-size: 20px;
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: 25px;
+  height: 25px;
+  margin-top: -12.5px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  line-height: 25px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 3px;
+  border: none;
+  box-shadow: none;
+  user-select: none;
+  transition: background 0.2s, color 0.2s;
+  z-index: 10;
+}
+
+.prev {
+  left: 5px;
+}
+
+.next {
+  right: 5px;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: #000;
+}
+
+/* Thumbnail container */
+.thumbnail-container {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 0;
+
+}
+
+/* Thumbnails */
+.thumbnail {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.6;
+  border: 2px groove #ccc; /* light color instead of red */
+  box-shadow: inset 0 0 2px #fff;
+  transition: opacity 0.2s, border 0.2s;
+  background-color: #ddd; /* fallback light background if image missing */
+}
+
+.thumbnail.active,
+.thumbnail:hover {
+  opacity: 1;
+  border: 2px groove #ffffff; /* highlight on active/hover */
+  box-shadow: inset 0 0 4px #fff;
+}
+
+
+.sidebar-right img {
+  width: 100%;
+  border: 2px solid #333;
+  margin-bottom: 15px;
+}
+
+.container {
+  max-width: 1100px;      /* general layout width */
+  margin: 0 auto;         /* Centers the general layout horizontally */
+  padding: 50px 0 0 0;        /* free space between top and first nav bar */
+}
+
+/*POKEMON API AREA*/
+
+/*horizontal row itself*/
+.poke-row{
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px;
+  position: relative;
+  z-index: 2;
+  
+}
+
+/*single game widget*/
+
+.poke-frame::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: #222;        /* dark grey */
+  border: 2px groove #444;
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.poke-frame {
+  position: relative;      /* needed so ::before is positioned correctly */
+  z-index: 0;
+}
+
+.poke-card{
+  position: relative;
+  min-width: 150px;
+  max-height: 150px;
+  background: #ffffff;
+  color: #fff;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.poke-card img{
+  width: 100%;
+  display: block;
+}
+
+.poke-card-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.6);
+  padding: 6px 8px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.poke-card:hover .poke-card-title {
+  opacity: 1;
+}
+
+/*scrollbar*/
+
+#poke-container {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+#poke-container::-webkit-scrollbar {
+  height: 10px;
+}
+
+#poke-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#poke-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  border: 2px solid #111;   /* creates the floating effect */
+}
+
+
+td.main-content {
+  background: linear-gradient(to bottom, #1c1c1c69, #000);
+}
+
+td.sidebar-right {
+  background: linear-gradient(to bottom, #1c1c1c69, #000);
+}
+
+td.sidebar-right,
+td.main-content {
+  box-shadow: inset 0 0 10px #000;
+}
+
+/*navbar 1*/
+
+.nav1 ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #990000, #380000);
+  display: flex;
+  border: 1px solid #000000;
+  box-shadow: 0 0 1px #fff inset;
+}
+
+.nav1 ul li a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 14px 16px;
+}
+
+.nav1 ul li a:hover:not(.active) {
+  background: linear-gradient(to bottom, #7c0101, #1f0000);
+  box-shadow: 0 0 1px #fff inset;
+}
+
+.nav1 ul li a.active {
+  background: linear-gradient(to bottom, #570000, #0a0000);
+  box-shadow: 0 0 1px #fff inset;
+}
+
+/*navbar 2*/
+
+.nav2 ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to top, #333333, #535353);
+  display: flex;
+  border: 1px solid #000000;
+  box-shadow: 0 0 1px #fff inset;
+
+}
+
+.nav2 ul li a {
+  display: block;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 14px 16px;
+}
+
+.nav2 ul li a:hover:not(.active) {
+  background-color: #111111;
+  box-shadow: 0 0 1px #fff inset;
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer {
+  background-color: #2a2a2a;
+  border-top: 2px groove #444;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  box-shadow: 0 0 10px #000 inset;
+}
+
+.footer-inner p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.footer a {
+  color: #ffcc00;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+
+
+/*do not mind it
+td.sidebar-right {
+  background-image: url('images/sidebar-right-bg.jpg');
+  background-repeat: repeat-y;   /* Repeats vertically */
+  /*background-size: cover;        /* Optional: scale to cover the area */
+  /*background-position: top center;
+  /*background-color: #161616;     /* Fallback if image doesn't load */
+  /*color: #ccc;
+  padding: 12px;
+  border-left: 1px solid #333;
+}
+
+td.sidebar-right::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+  /*pointer-events: none;
+}
+/*
