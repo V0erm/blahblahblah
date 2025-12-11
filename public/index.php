@@ -7,12 +7,12 @@ use Pecee\SimpleRouter\SimpleRouter;
 use Pecee\Http\Request;
 use Pecee\SimpleRouter\Exceptions\NotFoundHttpException;
 
-use Classes\HomePageController;
-use Classes\LoginPageController;
-use Classes\AuthController;
-use Classes\ErrorController;
-use Classes\AboutMeController; 
-use Classes\ArticlesController;
+use Classes\Controllers\HomePageController;
+use Classes\Controllers\LoginPageController;
+use Classes\Controllers\AuthController;
+use Classes\Controllers\ErrorController;
+use Classes\Controllers\AboutMeController; 
+use Classes\Controllers\ArticlesController;
 
 // ----- ROUTES -----
 

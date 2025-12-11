@@ -1,3 +1,22 @@
+/**
+ * @OA\Get(
+ *     path="/api/pokemons",
+ *     summary="Get 10 random Pokémons",
+ *     @OA\Response(
+ *         response=200,
+ *         description="List of 10 Pokémons",
+ *         @OA\JsonContent(
+ *             type="array",
+ *             @OA\Items(
+ *                 type="object",
+ *                 @OA\Property(property="name", type="string"),
+ *                 @OA\Property(property="sprite", type="string")
+ *             )
+ *         )
+ *     )
+ * )
+ */
+
 function getRandomId() {
     return Math.floor(Math.random() * 151) + 1;
   }

@@ -51,19 +51,23 @@ $title = "Login Page";
             <h1 class="login_title">Welcome Back!</h1>
             <p class="login_description">Enter your info.</p>
             <form method="POST" action="/login" class="login_form" id="login-form" novalidate>
-              <input type="hidden" name="form_type" value="login"> <!--otlichaika-->
-              <div class="login_content_grid">
-                <div class="login_box">
-                  <input name="login" id="login-email" type="email" placeholder="Email" required class="login_input">
-                  <p id="log-email-errorMsg" style="color:red; display:none;">Invalid email address.</p>
+                <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+                <div class="login_content_grid">
+                    <div class="login_box">
+                        <input name="login" type="text" placeholder="Login" required class="login_input">
+                        <p id="log-email-errorMsg" style="color:red; display:none;">Invalid email address.</p>
+                    </div>
+
+                    <div class="password_box">
+                        <input name="password" type="password" placeholder="Password" required class="login_input">
+                        <p id="errorMsg" style="color:red; display:none;">Invalid password.</p>
+                    </div>
+
+                    <button class="login_button-border" type="submit">Login</button>
                 </div>
-                <div class="password_box">
-                  <input name="password" id="pass" type="password" placeholder="Password" required class="login_input">
-                  <p id="errorMsg" style="color:red; display:none;">Invalid password.</p>
-                </div>
-                <button class="login_button-border" type="submit">Login</button>
-              </div>
             </form>
+
           </div>
         </div>
 
@@ -73,28 +77,28 @@ $title = "Login Page";
             <h1 class="login_title">Create Account</h1>
             <p class="login_description">Fill in your details to sign up.</p>
             <form method="POST" action="/register" class="signup_form" id="signup-form" novalidate>
-              <input type="hidden" name="form_type" value="signup"> <!--otlichaika-->
-              <div class="login_content_grid">
-                <div class="login_box">
-                    <input name="signup_username" id="username" type="text" placeholder="Username" required class="login_input">
-                    <p id="username-error" style="color:red; display:none;">Invalid username.</p>
-                </div>                
-                <div class="login_box">
-                  <input name="signup_email" id="signup-email" type="email" placeholder="Email" required class="login_input">
-                  <p id="sign-log-errorMsg" style="color:red; display:none;">Invalid username.</p>
+                <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+                <div class="login_content_grid">
+
+                    <div class="login_box">
+                        <input name="login" type="text" placeholder="Username" required class="login_input">
+                        <p id="username-error" style="color:red; display:none;">Invalid username.</p>
+                    </div>
+
+                    <div class="password_box">
+                        <input name="password" type="password" placeholder="Password" required class="login_input">
+                        <input name="password_2" type="password" placeholder="Repeat Password" required class="login_input">
+                        <p id="signup-pass-errorMsg" style="color:red; display:none;">Invalid password.</p>
+                        <!--Quick-check-->
+                        <p id="quick-check1" style="color:yellow; display: none;">Never gonna make you cry</p>
+                        <p id="quick-check2" style="color:yellow;display: none;">Never gonna say 'Goodbye'</p>
+                        <input id="quick-check3" style="display: none;">
+                        <!--Quick-check ends-->
+                    </div>
+
+                    <button class="login_button-border" type="submit">Sign Up</button>
                 </div>
-                <div class="password_box">
-                  <input name="signup_password" id="signup-pass" type="password" placeholder="Password" required class="login_input">
-                  <p id="signup-pass-errorMsg" style="color:red; display:none;">Invalid password.</p>
-                  <!--Quick-check-->
-                  <p id="quick-check1" style="color:yellow; display: none;">Never gonna make you cry</p>
-                  <p id="quick-check2" style="color:yellow;display: none;">Never gonna say 'Goodbye'</p>
-                  <input id="quick-check3" style="display: none;">
-                  <!--Quick-check ends-->
-                  <p id="quick-check-caption" style="display: none;">Quick-check! What words these two have in common?</p>
-                </div>
-                <button onclick="validatesignup(event)" class="login_button-border" type="submit">Sign Up</button>
-              </div>
             </form>
           </div>
         </div>

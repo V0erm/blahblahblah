@@ -1,13 +1,41 @@
 <?php
 
-namespace Classes;
 namespace Classes\Controllers;
 
-use Classes\Database;
 
+use Classes\Models\Database;
+
+/**
+ * @OA\Tag(
+ *     name="Auth",
+ *     description="Authentication endpoints: login, registration, logout"
+ * )
+ */
 
 class AuthController
 {
+        /**
+     * @OA\Post(
+     *     path="/login",
+     *     summary="Login user",
+     *     tags={"Auth"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"login","password"},
+     *                 @OA\Property(property="login", type="string", description="User login"),
+     *                 @OA\Property(property="password", type="string", description="User password"),
+     *                 @OA\Property(property="csrf_token", type="string", description="CSRF token")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=302, description="Redirect after successful login"),
+     *     @OA\Response(response=401, description="Wrong login or password")
+     * )
+     */
+
     public static function login()
     {
         $login = htmlspecialchars($_POST["login"] ?? "", ENT_QUOTES, 'UTF-8');
@@ -43,6 +71,28 @@ class AuthController
         self::redirect("/");
     }
 
+    /**
+     * @OA\Post(
+     *     path="/register",
+     *     summary="Register new user",
+     *     tags={"Auth"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"login","password","password_2"},
+     *                 @OA\Property(property="login", type="string", description="Desired username"),
+     *                 @OA\Property(property="password", type="string", description="Password"),
+     *                 @OA\Property(property="password_2", type="string", description="Repeat password"),
+     *                 @OA\Property(property="csrf_token", type="string", description="CSRF token")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=302, description="Redirect after successful registration"),
+     *     @OA\Response(response=400, description="Validation error or login exists")
+     * )
+     */
 
     public static function reg()
     {
@@ -97,6 +147,14 @@ class AuthController
         self::redirect("/loginpage");
     }
 
+     /**
+     * @OA\Post(
+     *     path="/logout",
+     *     summary="Logout user",
+     *     tags={"Auth"},
+     *     @OA\Response(response=302, description="Redirect after logout")
+     * )
+     */
 
     public static function logout()
     {

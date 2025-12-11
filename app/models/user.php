@@ -1,6 +1,8 @@
 <?php
 
-namespace Classes;
+namespace Classes\Models;
+
+use Classes\Models\Database;
 
 class User
 {
@@ -9,16 +11,16 @@ class User
         return Database::selectOne("SELECT * FROM users WHERE id = ?", [$id]);
     }
 
-    public static function create(string $email, string $passwordHash, string $username): int
+    public static function create(string $login, string $passwordHash): int
     {
         return Database::query(
-            "INSERT INTO users (email, password, username) VALUES (?, ?, ?)",
-            [$email, $passwordHash, $username]
+            "INSERT INTO users (login, password) VALUES (?, ?)",
+            [$login, $passwordHash]
         );
     }
 
-    public static function getByEmail(string $email): ?array
+    public static function getByLogin(string $login): ?array
     {
-        return Database::selectOne("SELECT * FROM users WHERE email = ?", [$email]);
+        return Database::selectOne("SELECT * FROM users WHERE login = ?", [$login]);
     }
 }

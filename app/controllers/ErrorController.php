@@ -1,6 +1,6 @@
 <?php
 
-namespace Classes;
+namespace Classes\Controllers;
 
 class ErrorController
 {

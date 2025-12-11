@@ -231,6 +231,7 @@
 
     <script src="/scripts/slideshow.js"></script>
     <script src="/scripts/api.js"></script>
+    <script src="/scripts/script.js"></script>
 
 </body>
 </html>

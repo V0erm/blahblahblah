@@ -1,8 +1,8 @@
 <?php
 
-namespace Classes;
+namespace Classes\Models;
 
-use Classes\Database;
+use Classes\Models\Database;
 
 class MyModel
 {
