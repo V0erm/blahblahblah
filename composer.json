@@ -1,0 +1,25 @@
+{
+    "name": "r0gv1/my-php-project",
+    "description": "bebebe compose",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "r0gv1"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "monolog/monolog": "^3.9",
+        "symfony/var-dumper": "^8.0",
+        "pecee/simple-router": "^5.4",
+        "ramsey/uuid": "^4.9"
+    },
+    "autoload": {
+    "psr-4": {
+        "Classes\\Controllers\\": "app/controllers/",
+        "Classes\\Models\\": "app/models/"
+    }
+    }
+
+}
