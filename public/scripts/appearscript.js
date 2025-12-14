@@ -9,14 +9,17 @@ setTimeout(() => {
 
     const parent = document.getElementById("login-animation");
     const images = [];
+    const fragment = document.createDocumentFragment();
 
     // Create images
     imagesUrl.forEach(url => {
         const img = document.createElement("img");
         img.src = url;
-        parent.appendChild(img);
+        fragment.appendChild(img);
         images.push(img);
     });
+
+    parent.appendChild(fragment);
 
     function animateImages() {
         images.forEach((img, index) => {

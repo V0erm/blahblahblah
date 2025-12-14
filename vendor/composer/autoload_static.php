@@ -7,8 +7,6 @@ namespace Composer\Autoload;
 class ComposerStaticInita919b19a4e862b49679b716b90fd1e52
 {
     public static $files = array (
-        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
-        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         'e39a8b23c42d4e1452234d762b03835a' => __DIR__ . '/..' . '/ramsey/uuid/src/functions.php',
         '667aeda72477189d0494fecd327c3641' => __DIR__ . '/..' . '/symfony/var-dumper/Resources/functions/dump.php',
@@ -18,10 +16,7 @@ class ComposerStaticInita919b19a4e862b49679b716b90fd1e52
         'S' =>
         array (
             'Symfony\\Polyfill\\Mbstring\\' => 26,
-            'Symfony\\Polyfill\\Ctype\\' => 23,
-            'Symfony\\Component\\Yaml\\' => 23,
             'Symfony\\Component\\VarDumper\\' => 28,
-            'Symfony\\Component\\Finder\\' => 25,
         ),
         'R' =>
         array (
@@ -31,13 +26,7 @@ class ComposerStaticInita919b19a4e862b49679b716b90fd1e52
         'P' =>
         array (
             'Psr\\Log\\' => 8,
-            'PhpParser\\' => 10,
             'Pecee\\' => 6,
-            'PHPStan\\PhpDocParser\\' => 21,
-        ),
-        'O' =>
-        array (
-            'OpenApi\\' => 8,
         ),
         'M' =>
         array (
@@ -59,21 +48,9 @@ class ComposerStaticInita919b19a4e862b49679b716b90fd1e52
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Ctype\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
-        ),
-        'Symfony\\Component\\Yaml\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/symfony/yaml',
-        ),
         'Symfony\\Component\\VarDumper\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-dumper',
-        ),
-        'Symfony\\Component\\Finder\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/symfony/finder',
         ),
         'Ramsey\\Uuid\\' =>
         array (
@@ -87,21 +64,9 @@ class ComposerStaticInita919b19a4e862b49679b716b90fd1e52
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
         ),
-        'PhpParser\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
-        ),
         'Pecee\\' =>
         array (
             0 => __DIR__ . '/..' . '/pecee/simple-router/src/Pecee',
-        ),
-        'PHPStan\\PhpDocParser\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/phpstan/phpdoc-parser/src',
-        ),
-        'OpenApi\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/zircote/swagger-php/src',
         ),
         'Monolog\\' =>
         array (
