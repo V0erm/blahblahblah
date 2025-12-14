@@ -4,30 +4,13 @@ namespace Classes\Controllers;
 
 use Classes\Models\MyModel;
 
-/**
- * @OA\Schema(
- *     schema="Article",
- *     type="object",
- *     title="Article",
- *     required={"id","title","content"},
- *     @OA\Property(property="id", type="integer", description="Article ID"),
- *     @OA\Property(property="title", type="string", description="Title of the article"),
- *     @OA\Property(property="content", type="string", description="Content of the article")
- * )
- */
 class ArticlesController
 {
     /**
-     * @OA\Get(
-     *     path="/articles",
-     *     summary="List all articles",
-     *     description="Returns a list of all articles",
-     *     @OA\Response(
-     *         response=200,
-     *         description="List of articles",
-     *         @OA\JsonContent(type="array", @OA\Items(ref="#/components/schemas/Article"))
-     *     )
-     * )
+     * List all articles
+     *
+     * @route GET /articles
+     * @response 200 HTML page (articlelist.php) with all articles
      */
     public function list()
     {
@@ -36,12 +19,10 @@ class ArticlesController
     }
 
     /**
-     * @OA\Get(
-     *     path="/articles/create",
-     *     summary="Get article creation form",
-     *     description="Displays the form to create a new article",
-     *     @OA\Response(response=200, description="Article creation form")
-     * )
+     * Show article creation form
+     *
+     * @route GET /articles/create
+     * @response 200 HTML page (articlescreate.php)
      */
     public function createForm()
     {
@@ -49,19 +30,12 @@ class ArticlesController
     }
 
     /**
-     * @OA\Post(
-     *     path="/articles/create",
-     *     summary="Create a new article",
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"title","content"},
-     *             @OA\Property(property="title", type="string"),
-     *             @OA\Property(property="content", type="string")
-     *         )
-     *     ),
-     *     @OA\Response(response=201, description="Article created successfully")
-     * )
+     * Create a new article
+     *
+     * @route POST /articles/create
+     * @param string $title Article title (from POST)
+     * @param string $content Article content (from POST)
+     * @response 302 Redirect to /articles after creation
      */
     public function create()
     {
@@ -74,12 +48,11 @@ class ArticlesController
     }
 
     /**
-     * @OA\Get(
-     *     path="/articles/edit/{id}",
-     *     summary="Get article edit form",
-     *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Response(response=200, description="Article edit form")
-     * )
+     * Show article edit form
+     *
+     * @route GET /articles/edit/{id}
+     * @param int $id Article ID
+     * @response 200 HTML page (articlesedit.php)
      */
     public function editForm($id)
     {
@@ -88,20 +61,13 @@ class ArticlesController
     }
 
     /**
-     * @OA\Post(
-     *     path="/articles/edit/{id}",
-     *     summary="Update an article",
-     *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"title","content"},
-     *             @OA\Property(property="title", type="string"),
-     *             @OA\Property(property="content", type="string")
-     *         )
-     *     ),
-     *     @OA\Response(response=200, description="Article updated successfully")
-     * )
+     * Update an existing article
+     *
+     * @route POST /articles/edit/{id}
+     * @param int $id Article ID
+     * @param string $title Article title (from POST)
+     * @param string $content Article content (from POST)
+     * @response 302 Redirect to /articles after update
      */
     public function update($id)
     {
@@ -114,12 +80,11 @@ class ArticlesController
     }
 
     /**
-     * @OA\Get(
-     *     path="/articles/delete/{id}",
-     *     summary="Delete an article",
-     *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Response(response=200, description="Article deleted successfully")
-     * )
+     * Delete an article
+     *
+     * @route GET /articles/delete/{id}
+     * @param int $id Article ID
+     * @response 302 Redirect to /articles after deletion
      */
     public function delete($id)
     {

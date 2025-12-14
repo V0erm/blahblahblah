@@ -4,19 +4,13 @@ namespace Classes\Controllers;
 
 class HomePageController
 {
-
     /**
-     * @OA\Get(
-     *     path="/",
-     *     summary="Home page",
-     *     description="Displays the homepage",
-     *     @OA\Response(
-     *         response=200,
-     *         description="Home page HTML"
-     *     )
-     * )
+     * Display the homepage
+     *
+     * @route GET /
+     * @response 200 HTML content of the homepage
+     * @return void
      */
-
     public function show()
     {
         require __DIR__ . '/../views/homepage.php';

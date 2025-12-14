@@ -51,6 +51,7 @@ $title = "Login Page";
             <h1 class="login_title">Welcome Back!</h1>
             <p class="login_description">Enter your info.</p>
             <form method="POST" action="/login" class="login_form" id="login-form" novalidate>
+                <input type="hidden" name="form_type" value="login">
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 
                 <div class="login_content_grid">
@@ -77,6 +78,7 @@ $title = "Login Page";
             <h1 class="login_title">Create Account</h1>
             <p class="login_description">Fill in your details to sign up.</p>
             <form method="POST" action="/register" class="signup_form" id="signup-form" novalidate>
+                <input type="hidden" name="form_type" value="signup">
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 
                 <div class="login_content_grid">

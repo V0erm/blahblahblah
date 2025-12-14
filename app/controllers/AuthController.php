@@ -2,56 +2,31 @@
 
 namespace Classes\Controllers;
 
-
 use Classes\Models\Database;
-
-/**
- * @OA\Tag(
- *     name="Auth",
- *     description="Authentication endpoints: login, registration, logout"
- * )
- */
 
 class AuthController
 {
-        /**
-     * @OA\Post(
-     *     path="/login",
-     *     summary="Login user",
-     *     tags={"Auth"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/x-www-form-urlencoded",
-     *             @OA\Schema(
-     *                 required={"login","password"},
-     *                 @OA\Property(property="login", type="string", description="User login"),
-     *                 @OA\Property(property="password", type="string", description="User password"),
-     *                 @OA\Property(property="csrf_token", type="string", description="CSRF token")
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(response=302, description="Redirect after successful login"),
-     *     @OA\Response(response=401, description="Wrong login or password")
-     * )
+    /**
+     * Login user
+     *
+     * @route POST /login
+     * @param string $login User login (from POST)
+     * @param string $password User password (from POST)
+     * @param string $csrf_token CSRF token
+     * @response 302 Redirect to homepage on success
+     * @response 401 Wrong login or password / invalid CSRF
      */
-
     public static function login()
     {
         $login = htmlspecialchars($_POST["login"] ?? "", ENT_QUOTES, 'UTF-8');
         $password = $_POST["password"] ?? "";
 
-        /*
-         * csrf token check
-         */
+        // CSRF check
         if (!isset($_POST["csrf_token"]) || !self::checkCsrfToken($_POST["csrf_token"])) {
             $_SESSION["auth_error"] = "Wrong CSRF Token.";
             self::redirect("/loginpage");
         }
 
-        /*
-         * connecting to the db, prepared statements
-         */
         $user = Database::selectOne(
             "SELECT id, login, password FROM users WHERE login = ?", 
             [$login]
@@ -62,9 +37,6 @@ class AuthController
             self::redirect("/loginpage");
         }
 
-        /*
-         * fixation of session if success
-         */
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["user_login"] = $user["login"];
 
@@ -72,40 +44,22 @@ class AuthController
     }
 
     /**
-     * @OA\Post(
-     *     path="/register",
-     *     summary="Register new user",
-     *     tags={"Auth"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/x-www-form-urlencoded",
-     *             @OA\Schema(
-     *                 required={"login","password","password_2"},
-     *                 @OA\Property(property="login", type="string", description="Desired username"),
-     *                 @OA\Property(property="password", type="string", description="Password"),
-     *                 @OA\Property(property="password_2", type="string", description="Repeat password"),
-     *                 @OA\Property(property="csrf_token", type="string", description="CSRF token")
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(response=302, description="Redirect after successful registration"),
-     *     @OA\Response(response=400, description="Validation error or login exists")
-     * )
+     * Register new user
+     *
+     * @route POST /register
+     * @param string $login Desired username
+     * @param string $password Password
+     * @param string $password_2 Repeat password
+     * @param string $csrf_token CSRF token
+     * @response 302 Redirect to login page on success
+     * @response 400 Validation error or login exists
      */
-
     public static function reg()
     {
-        /*  
-         * filter for the data
-         */
         $login = htmlspecialchars($_POST["login"] ?? "", ENT_QUOTES, 'UTF-8');
         $password = $_POST["password"] ?? "";
         $password2 = $_POST["password_2"] ?? "";
 
-        /*
-         * CSRF
-         */
         if (!isset($_POST["csrf_token"]) || !self::checkCsrfToken($_POST["csrf_token"])) {
             $_SESSION["reg_error"] = "Wrong CSRF token.";
             self::redirect("/loginpage");
@@ -121,75 +75,76 @@ class AuthController
             self::redirect("/loginpage");
         }
 
-        /*
-         * Checking the login in db
-         */
         $exists = Database::selectOne("SELECT id FROM users WHERE login = ?", [$login]);
         if ($exists) {
             $_SESSION["reg_error"] = "Такий логін вже існує.";
             self::redirect("/register");
         }
 
-        /*
-         * password hashing
-         */
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
-        /*
-         * inserting the user with prepared statements
-         */
         Database::query(
             "INSERT INTO users (login, password) VALUES (?, ?)",
             [$login, $hash]
         );
 
-        $_SESSION["reg_success"] = "Registration was successfull.";
+        $_SESSION["reg_success"] = "Registration was successful.";
         self::redirect("/loginpage");
     }
 
-     /**
-     * @OA\Post(
-     *     path="/logout",
-     *     summary="Logout user",
-     *     tags={"Auth"},
-     *     @OA\Response(response=302, description="Redirect after logout")
-     * )
+    /**
+     * Logout user
+     *
+     * @route POST /logout
+     * @response 302 Redirect to homepage
      */
-
     public static function logout()
     {
-        /*
-         * destroying the session after the logout
-         */
         session_unset();
         session_destroy();
         self::redirect("/");
     }
 
+    /**
+     * Generate CSRF token
+     *
+     * @return string CSRF token
+     */
     public static function generateCsrfToken()
     {
-        /*
-         * CSRF token creation
-         */
         if (empty($_SESSION["csrf_token"])) {
             $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
         }
         return $_SESSION["csrf_token"];
     }
 
+    /**
+     * Check CSRF token validity
+     *
+     * @param string $token Token to verify
+     * @return bool True if valid, false otherwise
+     */
     public static function checkCsrfToken($token)
     {
         return isset($_SESSION["csrf_token"]) && hash_equals($_SESSION["csrf_token"], $token);
     }
 
+    /**
+     * Check if user is logged in
+     *
+     * @return bool True if logged in
+     */
     public static function isLogged()
     {
-        /*
-         * checking if logged
-         */
         return !empty($_SESSION["user_id"]);
     }
 
+    /**
+     * Internal redirect helper
+     *
+     * @param string $url URL to redirect to
+     * @return void
+     */
     private static function redirect($url)
     {
         header("Location: $url");
